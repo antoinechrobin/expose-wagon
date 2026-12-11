@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd6e8">
+<title>L'exposé qui vous veut du bien ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#ffd6e8,#e7d4ff);font-family:Inter,system-ui,sans-serif;color:#2b0f33}
+main{max-width:520px;margin:0 auto;padding:22px 16px 40px;display:flex;flex-direction:column;gap:14px}
+h1{font:700 26px/1.2 Fredoka,Inter,sans-serif;margin:4px 0 0}
+.lead{margin:0;color:#5d1f63;font-size:15.5px;line-height:1.45}
+.status{background:rgba(255,255,255,.7);border-radius:14px;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.status b{font-variant-numeric:tabular-nums;color:#a0154f}
+.choices{display:grid;gap:10px}
+button{font:inherit;border:0;border-radius:20px;padding:16px 18px;background:#fff;color:#2b0f33;box-shadow:0 5px 0 rgba(93,31,99,.16);cursor:pointer;display:flex;gap:14px;align-items:center;text-align:left;min-height:74px;transition:transform .08s,background .2s}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(93,31,99,.16)}
+button:focus-visible{outline:3px solid #5d1f63;outline-offset:3px}
+button .i{font-size:30px}
+button strong{display:block;font:700 20px Fredoka,Inter,sans-serif}
+button small{display:block;color:#7a5a85;font-size:13.5px;margin-top:2px}
+button[aria-pressed=true]{background:#5d1f63;color:#fff}
+button[aria-pressed=true] small{color:#f3d9ff}
+button:disabled{opacity:.55}
+.feedback{min-height:1.6em;text-align:center;font:700 17px Fredoka,Inter,sans-serif;color:#5d1f63}
+.wins{text-align:center;font-size:14px;color:#7a5a85}
+.small{font-size:12.5px;color:#7a5a85;text-align:center;margin:0}
+</style>
+</head>
+<body>
+<main>
+  <h1>L'exposé qui vous veut du bien ✨</h1>
+  <p class="lead">Notre plateforme optimise l'exposé en temps réel selon vos préférences. Choisissez ce qui améliorerait votre expérience : l'option majoritaire est appliquée en direct.</p>
+  <div class="status"><span id="st">Connexion…</span><b id="rem"></b></div>
+  <div class="choices" id="choices"></div>
+  <div class="feedback" id="fb" role="status"></div>
+  <div class="wins" id="wins"></div>
+  <p class="small">Anonyme, sans compte. Vous pouvez changer d'avis à tout moment : votre dernier choix compte.</p>
+</main>
+<script type="module">
+import {LABELS} from '/slides.js';
+const $ = id => document.getElementById(id);
+const OPTS = ['simple', 'court', 'visuel', 'fun', 'fond'];
+let voter;
+try { voter = localStorage.getItem('voter'); } catch {}
+if (!/^[a-f0-9]{32}$/.test(voter || '')) {
+  voter = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+  try { localStorage.setItem('voter', voter); } catch {}
+}
+let state = null, lastRound = null, sending = false;
+const THANKS = ['Merci ! Votre avis compte ✨', 'Bien reçu 💖', 'On optimise pour vous 🔧', 'Choix enregistré ✨'];
+$('choices').innerHTML = OPTS.map(k => `<button data-k="${k}" aria-pressed="false"><span class="i">${LABELS[k].i}</span><span><strong>${LABELS[k].l}</strong><small>${LABELS[k].h}</small></span></button>`).join('');
+$('choices').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b || sending) return;
+  sending = true;
+  try {
+    const r = await fetch('/api/vote', {method:'POST', headers:{'Content-Type':'application/json', 'X-Voter':voter}, body:JSON.stringify({choice:b.dataset.k})});
+    const j = await r.json();
+    if (r.ok) { state = j; $('fb').textContent = THANKS[Math.floor(Math.random() * THANKS.length)]; navigator.vibrate?.(30); }
+    else $('fb').textContent = j.error || 'Vote non enregistré';
+  } catch { $('fb').textContent = 'Connexion perdue, réessayez'; }
+  sending = false; draw();
+});
+function draw() {
+  if (!state) return;
+  document.querySelectorAll('#choices button').forEach(b => { b.setAttribute('aria-pressed', String(state.mine === b.dataset.k)); b.disabled = !state.open; });
+  $('st').textContent = state.open ? (state.mine ? 'Votre choix est pris en compte' : 'Votez maintenant') : 'Votes en pause';
+  $('rem').textContent = state.open && state.remaining != null ? `optimisation dans ${state.remaining} s` : '';
+  $('wins').textContent = state.myWins ? `Vous avez déjà influencé l'exposé ${state.myWins} fois 🎯` : '';
+}
+async function poll() {
+  try {
+    const r = await fetch('/api/state', {headers:{'X-Voter':voter}, cache:'no-store'});
+    state = await r.json();
+    if (state.last && lastRound !== null && state.last.win !== lastRound) {
+      const w = state.last.winner;
+      $('fb').textContent = w ? `${LABELS[w].i} La salle a choisi « ${LABELS[w].l} »` : 'Égalité : rien ne change';
+    }
+    lastRound = state.last ? state.last.win : 0;
+  } catch { $('st').textContent = 'Connexion…'; }
+  draw();
+}
+poll(); setInterval(poll, 1500);
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L'exposé qui vous veut du bien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/projection.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="stagebox"><div id="stage"></div></div>
+  <aside id="bar" class="hidden">
+    <div class="brand">L'exposé qui vous veut du bien <span>✨</span></div>
+    <div class="sub">Améliorez cet exposé en direct<br><b id="url"></b></div>
+    <div id="bars"></div>
+    <div class="next"><div class="ring"><i id="ring"></i></div><div><span id="nextlbl">Prochaine optimisation dans</span><b id="remain">–</b></div></div>
+    <div class="meta"><span id="voters">0</span> votes en cours · <span id="optim">0</span> optimisations</div>
+    <div id="netstatus" class="net"></div>
+  </aside>
+</div>
+<div id="toasts"></div>
+<div id="reveal" class="hidden"></div>
+<div id="help" class="hidden">
+  <b>Commandes (toi seul les vois)</b>
+  → / ← (ou télécommande) : slide suivante / précédente<br>
+  V : ouvrir / fermer les votes · B : afficher / masquer le compteur<br>
+  + / − : durée d'une fenêtre de vote (<span id="ivl">15</span> s)<br>
+  1 à 5 : appliquer un choix à la main (secours, votes du chat)<br>
+  Retour arrière : annuler la dernière optimisation de la slide<br>
+  P : lancer / arrêter la vidéo Shelter (slide 14)<br>
+  M : mémoire des préférences (<span id="memst">non</span>) : chaque slide arrive déjà optimisée<br>
+  C : révélation · F : phrase finale · Échap : fermer<br>
+  R deux fois : tout remettre à zéro · H : cette aide
+</div>
+<div id="keybox" class="hidden"><div><b>Clé de régie</b><p>Colle la clé affichée au démarrage du serveur.</p><input id="keyin" autocomplete="off"><button id="keyok">Valider</button></div></div>
+<script type="module" src="/projection.js"></script>
+</body>
+</html>
