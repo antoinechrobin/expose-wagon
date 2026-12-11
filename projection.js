@@ -8,7 +8,7 @@ const sum = d => d.simple + d.court + d.visuel + d.fun;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const live = s => s.live !== false;
 
-let idx = 0, memory = false, interval = 20, nextTick = 0, open = false, online = true, ticking = false;
+let idx = 0, memory = false, interval = 15, nextTick = 0, open = false, online = true, ticking = false;
 let dims = SLIDES.map(zero);                  // état de chaque slide (identique au diapo au départ)
 let steps = SLIDES.map(() => []);             // historique par slide, pour annuler
 let log = [];                                 // toutes les optimisations gagnées pendant la séance
