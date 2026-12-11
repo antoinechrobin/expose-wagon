@@ -9,6 +9,7 @@ html,body{margin:0;height:100%;background:#1c1c1f;overflow:hidden;font-family:In
 /* compteur en direct */
 #bar{width:330px;background:linear-gradient(180deg,#fff7fb,#f3ecff);padding:22px 20px;display:flex;flex-direction:column;gap:14px;border-left:1px solid #e9dff0;color:#3b1d45}
 .brand{font:700 21px/1.2 Fredoka,Inter,sans-serif;color:#5d1f63}
+.sub .qr{display:block;width:130px;height:130px;margin:0 0 8px;border-radius:8px}
 .sub{font-size:13.5px;color:#7a5a85;line-height:1.45}.sub b{color:#5d1f63;word-break:break-all}
 #bars{display:grid;gap:11px}
 .opt{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:15px;font-weight:600}
@@ -100,3 +101,25 @@ html,body{margin:0;height:100%;background:#1c1c1f;overflow:hidden;font-family:In
 #keybox input{width:100%;padding:10px;font-size:16px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
 #keybox button{padding:10px 16px;border:0;border-radius:8px;background:#5d1f63;color:#fff;font-weight:600;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* visuel 4 : post de réseau social */
+.f.v4{background:radial-gradient(circle at 20% 20%,#ffb3d6,transparent 50%),radial-gradient(circle at 80% 80%,#9ec0ff,transparent 50%),linear-gradient(135deg,#d9b8ff,#ffc2dd);display:grid;place-items:center}
+.post{width:820px;height:1010px;background:#fff;border-radius:34px;box-shadow:0 30px 80px rgba(43,15,51,.35);display:flex;flex-direction:column;overflow:hidden;font-family:Inter,sans-serif}
+.ph{display:flex;align-items:center;gap:14px;padding:20px 26px;border-bottom:1px solid #eee}
+.ph .av{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#ff3d8b,#8e44ff);color:#fff;font:800 20px Inter;display:grid;place-items:center}
+.ph b{display:block;font-size:24px}.ph small{color:#888;font-size:18px}.ph .dots{margin-left:auto;color:#999;font-size:26px}
+.pb{flex:1;padding:22px 34px;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center;overflow:hidden}
+.pb h1{font:700 46px/1.1 Fredoka,Inter,sans-serif;margin:0;color:#2b0f33}
+.pb .body{display:flex;flex-direction:column;gap:16px;align-items:center}
+.pb .txt{display:grid;gap:10px;justify-items:center}
+.pb .b{font:600 25px/1.3 Inter,sans-serif;margin:0;padding:0}
+.pb .b:before{content:none}
+.pb .pics{width:420px}.pb .tile{font-size:130px;border-radius:28px}
+.pb .pics img{width:100%;max-height:300px;object-fit:cover;border-radius:18px}
+.pb .thanks{font-size:24px}
+.pf{display:flex;gap:28px;padding:18px 28px;border-top:1px solid #eee;font:700 23px Inter;color:#2b0f33}.pf .sv{margin-left:auto}
+.f.v4 .swipe{right:60px;bottom:40px}
+/* fun 4 : mème */
+.f.u4 h1{font-family:"Comic Sans MS","Comic Neue",Fredoka,cursive!important;background:linear-gradient(90deg,#ff3d3d,#ff9f1a,#ffe11a,#2ecc71,#3d8bff,#a24dff);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.f.u4 .b{font-family:"Comic Sans MS","Comic Neue",Fredoka,cursive!important}
+.f.u4 .stick{font-size:90px}

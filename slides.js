@@ -2,7 +2,9 @@
 // r = importance (1 = essentiel) : « Raccourcir » retire d'abord les blocs de rang élevé.
 // e = émoji ajouté par « Plus fun ». live:false = slide affichée telle quelle, jamais transformée.
 export const SLIDES = [
-  {n:1, live:false},
+  {n:1, kick:"", title:["Gwenola Wagon : L'Art Technocritique","Gwenola Wagon et la technocritique","Wagon x la tech"], imgs:["c1"], stock:"🏔️", fun:"Abonnez-vous pour plus d'art 🔔", blocks:[
+    {r:1,e:"💻",s:["Programmation et Langages","Cours de programmation","Le cours"]},
+    {r:2,e:"👥",s:["Adèle Baijot, Marie Lepas, Éva Loywick, Antoine Robin","Un exposé à quatre","Nous 4"]}]},
   {n:2, live:false},
   {n:3, kick:"", title:["Sommaire","Le plan","Le programme 👇"], imgs:["c3"], stock:"📋", blocks:[
     {r:1,e:"🧠",s:["1. L'Art technocritique","1. La technocritique","1. La critique de la tech"]},
@@ -53,18 +55,23 @@ export const SLIDES = [
     {r:1,e:"📊",s:["Collecte permanente de données personnelles","La maison collecte vos données","Vos données"]},
     {r:1,e:"👀",s:["Surveillance qui s'installe dans l'espace privé","On est surveillé chez soi","Surveillé chez soi"]},
     {r:2,e:"🔒",s:["Paradoxe d'une technologie présentée comme pratique mais qui devient un outil de contrôle","Une technologie pratique qui devient un outil de contrôle","Pratique… mais contrôlant"]}]},
-  {n:14, video:"CQVIcnaln1s", kick:"4. Œuvres - Installations", title:["SHELTER : La Maison qui vous veut du bien","Extrait : Shelter","Vidéo"], imgs:["c14"], stock:"🎬", fun:"Votre maison veille sur vous 🏠💖", blocks:[
+  {n:14, kick:"4. Œuvres - Installations", title:["SHELTER : La Maison qui vous veut du bien","Extrait : Shelter","Vidéo"], imgs:["c14"], stock:"🎬", fun:"Votre maison veille sur vous 🏠💖", blocks:[
     {r:1,e:"🏠",s:["Installation de Gwenola Wagon et Stéphane Degoutin, Zoo centre d'art contemporain","Installation au centre d'art Zoo","Au Zoo galerie"]}]},
   {n:15, kick:"4. Œuvres - Installations", title:["Everything is Real","Everything is Real (2025)","Everything is Real"], imgs:["c15"], stock:"🖼️", fun:"Tout est réel ✨ promis", blocks:[
     {r:3,e:"💻",s:["Installation vidéo et site internet, 2025","Vidéo et site web (2025)","Un site"]},
     {r:1,e:"⚖️",s:["Exploration des biais des IA","Les biais de l'IA","L'IA a des biais"]},
     {r:2,e:"📸",s:["Contenu alimenté par des images de stocks et des micro-stocks comme Shutterstock ou Getty Images","Fait à partir d'images de banques d'images","Des images toutes faites"]},
     {r:2,e:"🏭",s:["« On peut imaginer des plateformes génératives comme des usines produisant sans discontinuer des images dans une telle profusion que cela saturerait l'espace médiatique. »","Les IA pourraient produire tellement d'images qu'elles satureraient nos écrans.","Trop d'images"]}]},
-  {n:16, kick:"Conclusion", title:["On croit piloter la machine, mais c'est elle qui nous dessine.","La machine nous influence plus qu'on ne le pense.","La tech nous dessine"], stock:"✏️", blocks:[
+  {n:16, live:false, kick:"Conclusion", title:["On croit piloter la machine, mais c'est elle qui nous dessine.","La machine nous influence plus qu'on ne le pense.","La tech nous dessine"], stock:"✏️", blocks:[
     {r:2,e:"🕰️",s:["Média Médiums (2014), les machines vues comme magiques. Haunted by Algorithms (2017), les fantômes se logent dans les algorithmes. Œuvres récentes (2023-2025), dans nos maisons et dans nos images.","De 2014 à 2025, Wagon suit l'emprise des machines, des algorithmes, puis de nos maisons et de nos images.","2014 → 2025 : toujours plus de tech"]},
     {r:1,e:"🧠",s:["Le constat : les technologies façonnent nos comportements, nos espaces et nos imaginaires.","Les technologies changent nos habitudes et nos idées.","La tech nous change."]},
     {r:1,e:"🎨",s:["La démarche de Wagon : détourner les outils qu'elle critique pour nous faire éprouver ce qui nous échappe.","Wagon détourne la technologie pour nous faire réagir.","Wagon hacke la tech."]}]},
-  {n:17, live:false}
+  {n:17, kick:"Bibliographie", title:["Bibliographie","Nos sources","Sources"], stock:"📚", fun:"Sources : trust me bro 😎", blocks:[
+    {r:2,e:"📘",s:["Démarche technocritique (réflexivité) [Conception technocritique (vers des nos-tech)]. (1973). librecours.net","Un cours en ligne sur la technocritique","Un site"]},
+    {r:1,e:"📰",s:["Lapière-Bourrély, S. A. (2026, 7 novembre). Qu'est-ce que la technocritique ? Terrestres.","Un article de Terrestres sur la technocritique","Un article"]},
+    {r:3,e:"📻",s:["Magnaval, A. (2023, 13 octobre). Gala Hernández López, des enquêtes féministes et techno-critiques. France Culture.","Une émission de France Culture","La radio"]},
+    {r:2,e:"📕",s:["UV Éditions. Les Images pyromanes. Théorie-fiction des IA génératives.","Le site de l'éditeur du livre","Un livre"]},
+    {r:3,e:"🌐",s:["Gwenola Wagon. gwenolawagon.com","Le site de l'artiste","Son site"]}]}
 ];
 
 export const LABELS = {
@@ -74,4 +81,4 @@ export const LABELS = {
   fun:{l:"Plus fun", i:"🎉", h:"Un ton plus léger et des émojis"},
   fond:{l:"Plus de fond", i:"📚", h:"Revenir à un contenu plus complet"}
 };
-export const MAX = {simple:2, court:2, visuel:3, fun:3};
+export const MAX = {simple:3, court:3, visuel:4, fun:4};

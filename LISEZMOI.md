@@ -22,16 +22,17 @@ L'offre gratuite se met en veille après 15 minutes sans visite et met environ u
 ## Pendant l'exposé (clavier de la projection)
 
 - → / ← ou télécommande : slide suivante / précédente
-- V : ouvrir / fermer les votes (le compteur apparaît à droite)
-- \+ / − : durée d'une fenêtre de vote (15 s par défaut)
+- V : ouvrir / mettre en pause les votes (le compteur apparaît à droite)
+- \+ / − : durée d'une fenêtre de vote (20 s par défaut)
 - 1 à 5 : appliquer un choix à la main (secours si le réseau tombe : on vote dans le chat)
-- Retour arrière : annuler la dernière optimisation de la slide
-- P : lancer / arrêter la vidéo Shelter sur la slide 14 (pour le son dans Jitsi, partage l'onglet en cochant « Partager l'audio de l'onglet »)
+- Retour arrière : annuler la dernière optimisation de la slide affichée
+- 0 : remettre la slide affichée à l'original
 - M : mémoire des préférences (chaque nouvelle slide arrive déjà optimisée)
 - C : révélation · F : phrase finale · Échap : fermer
-- R deux fois : tout remettre à zéro · H : aide
+- R deux fois : tout remettre à zéro, votes compris (on reste sur la slide)
+- H : aide
 
-Chaque slide commence identique au diapo Canva. Les slides 1, 2 (couverture, introduction) et 17 (bibliographie) ne sont jamais modifiées.
+Toutes les slides se transforment, sauf l'introduction (slide 2) et la conclusion (slide 16). Pendant ces deux slides, les votes continuent mais ne s'appliquent qu'à la slide suivante.
 
 ## Tester sur son ordinateur
 
